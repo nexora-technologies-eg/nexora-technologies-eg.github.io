@@ -434,7 +434,8 @@ section[id] {
   border-radius: 32px;
   overflow: hidden;
   aspect-ratio: 390/844;
-  background: #fff;
+  background: #140804;
+  padding-top: 24px;
 }
 
 .phone .screen img {
@@ -448,12 +449,12 @@ section[id] {
 .phone .notch {
   position: absolute;
   top: 9px;
-  inset-inline-start: 50%;
+  left: 50%;
   transform: translateX(-50%);
-  width: 86px;
-  height: 19px;
+  width: 84px;
+  height: 18px;
   background: #080908;
-  border-radius: 0 0 14px 14px;
+  border-radius: 0 0 13px 13px;
   z-index: 3;
 }
 
