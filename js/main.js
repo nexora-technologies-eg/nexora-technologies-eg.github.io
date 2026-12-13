@@ -15,6 +15,50 @@
     });
   }
 
+  /* ---------- live menu inside the hero phone ---------- */
+  var screen = document.querySelector(".device-screen");
+  if (screen && screen.dataset.src) {
+    var vp = screen.querySelector(".device-viewport");
+    var PHONE_W = 390; // real mobile CSS width the menu is rendered at
+    var frame = document.createElement("iframe");
+    frame.title = "منيو مشويات الباشا — معاينة حية";
+    frame.loading = "lazy";
+
+    var fitPhone = function () {
+      var scale = vp.clientWidth / PHONE_W;
+      frame.style.width = PHONE_W + "px";
+      frame.style.height = vp.clientHeight / scale + "px";
+      frame.style.transform = "scale(" + scale + ")";
+    };
+
+    frame.addEventListener("load", function () {
+      vp.classList.add("is-live");
+    });
+
+    var startPhone = function () {
+      if (frame.src) return;
+      frame.src = screen.dataset.src;
+      vp.appendChild(frame);
+      fitPhone();
+    };
+
+    if ("IntersectionObserver" in window) {
+      var po = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          startPhone();
+          po.disconnect();
+        }
+      });
+      po.observe(screen);
+    } else {
+      startPhone();
+    }
+
+    window.addEventListener("resize", function () {
+      if (frame.src) fitPhone();
+    });
+  }
+
   /* ---------- lazy scaled live previews ---------- */
   var shots = [].slice.call(document.querySelectorAll(".shot"));
 
