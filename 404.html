@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>الصفحة غير موجودة — نيكسورا تكنولوجيز</title>
+    <meta name="theme-color" content="#0B0C0B" />
+    <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <style>
+      .not-found {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 32px 24px;
+        gap: 14px;
+      }
+      .not-found .code {
+        font-family: var(--lat);
+        font-size: clamp(64px, 12vw, 112px);
+        line-height: 1;
+        font-weight: 700;
+        color: var(--sage-2);
+        letter-spacing: -0.03em;
+      }
+      .not-found h1 {
+        margin: 0;
+        font-size: clamp(24px, 4vw, 34px);
+      }
+      .not-found p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        max-width: 44ch;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="not-found">
+      <span class="mark" style="--w: 44px" aria-hidden="true"></span>
+      <div class="code">404</div>
+      <h1>الصفحة دي مش موجودة</h1>
+      <p>ممكن يكون الرابط اتغير أو فيه حرف ناقص. ارجع للصفحة الرئيسية وشوف المنيوهات.</p>
+      <a class="btn" href="./">الرجوع للرئيسية</a>
+    </main>
+  </body>
+</html>
